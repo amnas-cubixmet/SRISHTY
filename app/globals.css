@@ -93,3 +93,9 @@ h1 em,h2 em{font-style:normal;font-weight:inherit}
 @media(hover:none),(pointer:coarse){.gallery-item:hover img,.services-grid article:hover img{transform:none}}
 .btn,.text-link,.desktop-nav a,.mobile-nav a{transition:background-color .2s ease,color .2s ease}
 @media(prefers-reduced-motion:reduce){[data-reveal],[data-hero]{opacity:1!important;transform:none!important}.gallery-item{animation:none!important}.photo img{transition:none!important;transform:none!important}}
+
+/* A gentle invitation to chat, without distracting from the page. */
+.floating{animation:whatsapp-hop 5s ease-in-out infinite;transform-origin:center bottom}
+@keyframes whatsapp-hop{0%,76%,90%,100%{transform:translateY(0)}82%{transform:translateY(-7px)}86%{transform:translateY(0)}88%{transform:translateY(-3px)}}
+.floating:hover,.floating:focus-visible,.floating:active{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.floating{animation:none!important;transform:none!important}}
