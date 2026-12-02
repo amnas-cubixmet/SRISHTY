@@ -6,7 +6,7 @@ import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {business,nav,photos,services,whatsapp,type Photo} from "@/lib/content";
 
-function Brand(){return <a className="brand" href="#home" aria-label="Srishty Interiors home"><span className="brand-mark" aria-hidden="true">S</span><span><strong>SRISHTY</strong><small>INTERIORS</small></span></a>}
+function Brand(){return <a className="brand" href="#home" aria-label="Srishty Interiors home"><span><strong>SRISHTY</strong><small>INTERIORS</small></span></a>}
 function Label({children}:{children:React.ReactNode}){return <p className="eyebrow"><span/>{children}</p>}
 function PhotoFrame({photo,sources,className="",priority=false,sizes="(max-width: 767px) 100vw, 50vw"}:{photo:Photo;sources:Record<number,string>;className?:string;priority?:boolean;sizes?:string}){return <div className={"photo "+className}><Image src={sources[photo.id]} alt={photo.alt} fill sizes={sizes} priority={priority} /></div>}
 const filters=["All","Living Spaces","Furniture","Bedroom","Kitchen","Interiors"];
