@@ -101,22 +101,18 @@ h1 em,h2 em{font-style:normal;font-weight:inherit}
 @media(prefers-reduced-motion:reduce){.floating{animation:none!important;transform:none!important}}
 
 
-/* Full-width location map with a compact integrated information bar. */
-.location-section{padding-block:40px;background:var(--ivory)}
-.location-map{min-width:0;overflow:hidden;background:#e9dfd1}
-.location-map iframe{display:block;width:100%;height:clamp(280px,65vw,420px);border:0}
-.location-map-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 16px;color:var(--walnut);font-size:13px}
-.location-map-caption strong{display:block;font-weight:650}
-.location-map-address{display:block;font-size:12px;color:#51473d}
-.location-map-caption a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
-@media(min-width:900px){.location-section{padding-block:56px}.location-map iframe{height:420px}}
 
-/* Warm, brand-aligned Google Maps presentation. The embedded map stays interactive. */
-.location-map{background:var(--ivory);border:1px solid var(--taupe)}
-.location-map iframe{filter:grayscale(.82) sepia(.42) saturate(.85) contrast(.98)}
-.location-map-caption{background:var(--walnut);color:var(--ivory);padding:14px 18px}
-.location-map-address{color:var(--ivory)}
-.location-map-caption a{color:var(--ivory);gap:8px;transition:color .2s ease}
-.location-map-caption a:hover{color:#e8d4b8}
-.location-map-caption a:focus-visible{outline-color:var(--ivory)}
-@media(min-width:900px){.location-map-caption{padding:14px 24px}}
+/* Location UI: calm, readable map and one integrated branded action bar. */
+.location-section{padding-block:32px 44px;background:var(--ivory)}
+.location-map{min-width:0;overflow:hidden;border:0;border-radius:8px;background:#e9dfd1}
+.location-map iframe{display:block;width:100%;height:clamp(300px,78vw,430px);border:0;filter:grayscale(.34) sepia(.16) saturate(.9)}
+.location-map-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:15px 16px;background:#e9dfd1;color:var(--walnut);font-size:14px}
+.location-map-info{display:flex;align-items:center;gap:10px;min-width:0}
+.location-map-info>svg{flex:none}
+.location-map-info>div{min-width:0}
+.location-map-caption strong{display:block;font-weight:650;line-height:1.4}
+.location-map-address{display:block;font-size:12px;line-height:1.5;color:#51473d;overflow-wrap:anywhere}
+.location-map-caption a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 15px;background:var(--walnut);color:var(--ivory);font-size:13px;font-weight:600;transition:background-color .2s ease;border-radius:4px}
+.location-map-caption a:hover{background:#4c3325}
+@media(max-width:480px){.location-map-caption{align-items:stretch;flex-direction:column;gap:12px}.location-map-caption a{width:100%}}
+@media(min-width:900px){.location-section{padding-block:48px 64px}.location-map iframe{height:430px}.location-map-caption{padding:18px 24px}}
