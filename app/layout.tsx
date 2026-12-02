@@ -14,7 +14,7 @@ const serif = localFont({
 });
 
 export const viewport: Viewport = { themeColor: "#63432F", viewportFit: "cover" };
-const socialImage = { url: "/interior-design-preview.jpg", width: 1200, height: 630, alt: "Srishty Interiors, Kothamangalam — warm timber and ivory living room inspiration" };
+const socialImage = { url: "/interior-design-preview.jpg", width: 1200, height: 630, alt: "Srishty Interiors, Kothamangalam — slatted dining table and matching chairs" };
 
 export const metadata: Metadata = {
   metadataBase: siteUrl, title, description,

@@ -7,11 +7,19 @@ export function About() {
 }
 
 export function Philosophy() {
-  return <section className="philosophy"><div className="shell philosophy-grid"><div data-reveal><Label>A design philosophy</Label><h2>Beauty in every detail</h2><p>Good design is not only about what a room looks like. It is how the space works, how the materials feel and how naturally it fits into your life.</p><div className="principles">{["Thoughtful design","Functional spaces","Timeless aesthetics","Attention to detail"].map(p=><div key={p}>{p}</div>)}</div></div></div></section>;
+  return <section className="philosophy"><div className="shell philosophy-grid"><div data-reveal><Label>Why choose Srishty</Label><h2>Furniture that fits your plans</h2><p>Compare designs, ask about measurements and get pricing directly from our team in Kottapady.</p><div className="principles">{["Budget-led selection","Furniture & interiors","Direct price enquiries","Local contact"].map(p=><div key={p}>{p}</div>)}</div></div></div></section>;
 }
 
 export function Process() {
-  return <section className="shell section process"><div data-reveal><Label>Start a conversation</Label><h2>From idea to home</h2><p>Here is a simple way to begin discussing your space with us.</p></div><div className="steps">{["Share your requirements","Discuss your design","Plan your space","Bring your vision to life"].map((s,i)=><div data-reveal key={s}><span>{String(i+1).padStart(2,"0")}</span><h3>{s}</h3></div>)}</div></section>;
+  const questions = [
+    ["How can I check furniture prices?", "Choose Enquire for Price under a piece to ask for its current price on WhatsApp."],
+    ["Which collections can I explore?", "Browse dining furniture, seating, beds, bunk beds and accent tables. Contact us to confirm availability."],
+    ["Can I request a custom size?", "Send the dimensions and a reference photograph so the team can confirm what is possible."],
+    ["Can I discuss interior design?", "Yes. Share your floor plan or room photographs and your budget to begin."],
+    ["Where can I visit?", "Find Srishty Interiors in Kottapady P.O., Kothamangalam. Use Get directions below and call ahead to confirm visiting hours."],
+    ["How do I contact you on WhatsApp?", "Use the WhatsApp enquiry button or message +91 8547205939 directly."]
+  ];
+  return <section className="shell section faq"><h2>Frequently asked questions</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>;
 }
 
 export function Footer() {

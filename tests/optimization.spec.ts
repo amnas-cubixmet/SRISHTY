@@ -10,12 +10,12 @@ for (const preference of ["reduce", "no-preference"] as const) {
     await page.goto("/");
     const name = preference === "reduce" ? "reveal-tone" : "reveal-up";
     await expect(page.locator("h1")).toHaveAttribute("data-observed-animation", name);
-    const section = page.locator("#services .section-head");
+    const section = page.locator("#furniture .section-head");
     await section.scrollIntoViewIfNeeded();
     await expect(section).toHaveAttribute("data-observed-animation", name);
     await expect(section).toHaveCSS("opacity", "1");
     if (preference === "reduce") await expect(section).toHaveCSS("transform", "none");
-    await page.getByRole("button",{name:"Kitchen", exact:true}).click();
+    await page.getByRole("button",{name:"Dining", exact:true}).click();
     await expect(page.locator(".gallery-item").first()).toHaveAttribute("data-observed-animation",name);
     await expect(page.locator(".floating")).toHaveAttribute("href",/^https:\/\/wa\.me\/918547205939\?text=/);
   });
@@ -32,7 +32,7 @@ test("server-rendered SEO, critical photo and location without JavaScript", asyn
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content","summary_large_image");
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
     const [business,service] = schema["@graph"];
-    expect(business).toMatchObject({"@type":"LocalBusiness",name:"Srishty Interiors",url:canonical,telephone:"+918547205939",address:{addressLocality:"Kothamangalam"}});
+    expect(business).toMatchObject({"@type":"FurnitureStore",name:"Srishty Interiors",url:canonical,telephone:"+918547205939",address:{addressLocality:"Kothamangalam"}});
     expect(service.provider["@id"]).toBe(business["@id"]);
     expect((await (await request.get("/sitemap.xml")).text())).toContain("<loc>"+canonical+"</loc>");
     expect((await (await request.get("/robots.txt")).text())).toContain(canonical+"sitemap.xml");

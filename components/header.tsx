@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {ArrowRight,ArrowUpRight,Menu,X} from "lucide-react";
-import {nav} from "@/lib/content";
+import {nav,whatsapp} from "@/lib/content";
 import {Brand} from "./brand";
 
 export function Header() {
@@ -49,7 +49,7 @@ export function Header() {
     <nav aria-label="Main navigation" className="desktop-nav">
       {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined}>{n.label}</a>)}
     </nav>
-    <a className="header-cta" href="#contact">Enquire now <ArrowUpRight size={15}/></a>
+    <a className="header-cta" href={whatsapp()}>WhatsApp <ArrowUpRight size={15}/></a>
     <details ref={disclosure} className="menu-disclosure">
       <summary role="button" className="menu-toggle" aria-controls="mobile-menu">
         <span className="menu-open"><Menu aria-hidden="true"/><span className="sr-only">Open menu</span></span>
@@ -57,7 +57,7 @@ export function Header() {
       </summary>
       <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav">
         {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined} onClick={closeMenu}>{n.label}<ArrowUpRight size={18}/></a>)}
-        <a href="#contact" onClick={closeMenu}>Enquire now <ArrowRight size={18}/></a>
+        <a href={whatsapp()} onClick={closeMenu}>WhatsApp <ArrowRight size={18}/></a>
       </nav>
     </details>
   </div></header>;

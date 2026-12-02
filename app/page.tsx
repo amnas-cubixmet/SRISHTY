@@ -9,7 +9,7 @@ export default function Page() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness", "@id": businessId, name: business.name, url: siteUrl.href,
+        "@type": "FurnitureStore", "@id": businessId, name: business.name, url: siteUrl.href,
         description, telephone: business.tel, hasMap: business.maps,
         logo: new URL("/icons/srishty-512.png",siteUrl).href,
         image: new URL("/interior-design-preview.jpg",siteUrl).href,
