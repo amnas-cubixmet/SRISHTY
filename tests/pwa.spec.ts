@@ -3,7 +3,7 @@ import { test, expect, devices } from "@playwright/test";
 test.use({ ...devices["Pixel 7"] });
 test("production install assets, offline launch and network recovery", async ({ page, context, request }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Srishty Interiors | Furniture & Interior Design");
+  await expect(page).toHaveTitle("Srishty Interiors | Furniture & Interior Design in Kothamangalam");
   const url = await page.locator('link[rel="manifest"]').getAttribute("href");
   const manifest = await (await request.get(url!)).json();
   expect(manifest).toMatchObject({ name: "Srishty Interiors", short_name: "Srishty", start_url: "/", display: "standalone" });

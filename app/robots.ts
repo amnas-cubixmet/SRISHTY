@@ -1,2 +1,5 @@
-import type {MetadataRoute} from "next";
-export default function robots(): MetadataRoute.Robots {const url=process.env.NEXT_PUBLIC_SITE_URL;return {rules:{userAgent:"*",allow:"/"},...(url?{sitemap:new URL("/sitemap.xml",url).href}:{})};}
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
+export default function robots(): MetadataRoute.Robots {
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: new URL("sitemap.xml",siteUrl).href };
+}

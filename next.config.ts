@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
-const config: NextConfig = { images: { remotePatterns: [{ protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" }], formats: ["image/avif", "image/webp"] }, poweredByHeader: false,
+import hero from "./lib/hero.json";
+
+const widths = Object.keys(hero.variants).map(Number);
+const config: NextConfig = {
+  images: {
+    deviceSizes: widths,
+    imageSizes: [160, 240],
+    formats: ["image/avif", "image/webp"],
+  },
+  poweredByHeader: false,
   async headers() {
-    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] }];
-  } };
+    return [
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] },
+      { source: "/hero/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
+};
 export default config;

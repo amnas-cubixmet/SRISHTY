@@ -12,7 +12,6 @@ export const photos = [
 {id:18470963,title:"Room to unwind",category:"Living Spaces",alt:"Modern living room with beige furniture"}
 ] as const;
 export type Photo = (typeof photos)[number];
-export function photoUrl(id:number){return "https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1800";}
 export const services = [
 {title:"Furniture & joinery",desc:"Explore furniture ideas with natural materials, balanced proportions and practical details.",photo:photos[1]},
 {title:"Living & bedroom interiors",desc:"Discover inviting spaces shaped around everyday living and restful moments.",photo:photos[2]},
