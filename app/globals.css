@@ -11,3 +11,9 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .hero-visual .image-note{padding-right:58px;flex-wrap:wrap;justify-content:space-between}
+
+/* Active section navigation */
+.desktop-nav a{position:relative}
+.desktop-nav a[aria-current="location"]{color:var(--walnut);text-decoration:none}
+.desktop-nav a[aria-current="location"]::after{content:"";position:absolute;bottom:4px;left:0;right:0;height:2px;background:var(--walnut)}
+.mobile-nav a[aria-current="location"]{color:var(--walnut);font-weight:650;border-bottom-color:var(--walnut)}
