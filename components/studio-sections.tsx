@@ -12,7 +12,7 @@ export function Philosophy() {
 
 export function Process() {
   const questions = [
-    ["How can I check furniture prices?", "Choose Enquire for Price under a piece to ask for its current price on WhatsApp."],
+    ["How can I check furniture prices?", "Choose Enquire for Best Price under a piece to ask about its price and available offers on WhatsApp."],
     ["Which collections can I explore?", "Browse dining furniture, seating, beds, bunk beds and accent tables. Contact us to confirm availability."],
     ["Can I request a custom size?", "Send the dimensions and a reference photograph so the team can confirm what is possible."],
     ["Can I discuss interior design?", "Yes. Share your floor plan or room photographs and your budget to begin."],

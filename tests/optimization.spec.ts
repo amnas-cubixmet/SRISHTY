@@ -44,3 +44,27 @@ test("server-rendered SEO, critical photo and location without JavaScript", asyn
     await expect(page.locator("#contact")).toBeVisible();
   } finally { await context.close(); }
 });
+
+test("offer journey, product messages and price-free copy", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Discover Offers" }).click();
+  await expect(page).toHaveURL(/#offers$/);
+  const offers = page.locator("#offers");
+  await expect(offers.getByRole("heading")).toHaveText("Discover Our Furniture Offers");
+  const generalLink = await offers.getByRole("link", { name: "Ask About Offers" }).getAttribute("href");
+  const enquiry = new URL(generalLink!);
+  expect(enquiry.origin + enquiry.pathname).toBe("https://wa.me/918547205939");
+  expect(enquiry.searchParams.get("text")).toMatch(/available offers.*best prices/);
+  const productLink = await page.getByRole("link", { name: "Enquire for Best Price" }).first().getAttribute("href");
+  expect(new URL(productLink!).searchParams.get("text")).toContain("Slatted dining set");
+  await page.getByRole("button", { name: "View Slatted dining set" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("link", { name: "Enquire on WhatsApp" })).toHaveAttribute("href", productLink!);
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.locator("[aria-live]")).toContainText("Corner lounge set");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  const copy = await page.locator("body").textContent();
+  expect(copy).not.toMatch(/₹|\b(?:INR|Rs\.?)\s*\d|\b\d[\d,.]*\s*%\s*(?:off|discount)|(?:from|starting at)\s+\d[\d,.]*/i);
+});

@@ -9,6 +9,8 @@ import {Label} from "./brand";
 import {Location} from "./location";
 import {business,photos,categories,whatsapp,type Photo} from "@/lib/content";
 
+import { furnitureOffers, offerEnquiry, productEnquiry } from "@/lib/offers";
+
 const heroSizes = "(min-width: 1264px) 590px, (min-width: 900px) calc(51.2vw - 57px), (min-width: 600px) calc(100vw - 64px), (max-width: 359px) calc(100vw - 32px), calc(100vw - 40px)";
 const heroSrcSet = Object.entries(hero.variants).map(([width,url]) => url+" "+width+"w").join(", ");
 
@@ -23,9 +25,17 @@ function PhotoFrame({photo,className="",priority=false,sizes=heroSizes}:{photo:P
     : image}</div>;
 }
 const filters=["All",...categories];
+const offerPhoto = photos.find(photo => photo.id === furnitureOffers.photoId) ?? photos[0];
 export default function Site({about,philosophy,process,footer}:{about:React.ReactNode;philosophy:React.ReactNode;process:React.ReactNode;footer:React.ReactNode}){
 const root=useRef<HTMLDivElement>(null),dialog=useRef<HTMLDialogElement>(null);
 const [filter,setFilter]=useState("All"),[active,setActive]=useState<Photo|null>(null);
+const swipeStart = useRef<{ x: number; y: number } | null>(null);
+const galleryPhotos = photos.filter(photo => filter === "All" || photo.category === filter);
+function moveGallery(step: number) {
+  if (!active) return;
+  const index = galleryPhotos.indexOf(active);
+  setActive(galleryPhotos[(index + step + galleryPhotos.length) % galleryPhotos.length]);
+}
 const [service,setService]=useState(""),[formError,setFormError]=useState("");
 useEffect(() => {
   const container = root.current;
@@ -76,20 +86,64 @@ return <div ref={root}>
 <a className="skip" href="#main">Skip to content</a>
 <Header/>
 <main id="main">
-<section id="home" className="shell hero"><div className="hero-copy"><div data-hero><Label>Furniture showroom · Kothamangalam</Label></div><h1 data-hero>Premium Furniture. Affordable Prices.</h1><p data-hero>Find a dining set for family meals, a sofa for slow evenings, or a bed that fits your room and your budget.</p><div data-hero className="actions"><a className="btn" href="#furniture">Explore Furniture <ArrowUpRight size={17}/></a><a className="text-link" href={whatsapp()}>Get Best Price <ArrowRight size={16}/></a></div></div><div className="hero-visual" data-hero><PhotoFrame photo={photos[0]} priority className="hero-photo"/><p className="image-note">Slatted dining set</p></div></section>
+<div className="offer-announcement"><a href={offerEnquiry}>{furnitureOffers.announcement} <ArrowUpRight size={15} aria-hidden="true"/></a></div>
+<section id="home" className="shell hero"><div className="hero-copy"><div data-hero><Label>Furniture showroom · Kothamangalam</Label></div><h1 data-hero>Premium Furniture. Affordable Prices.</h1><p data-hero>Explore dining sets, sofas and beds that fit your home and budget. Ask us about available offers.</p><div data-hero className="actions"><a className="btn" href="#furniture">Explore Furniture <ArrowUpRight size={17}/></a><a className="text-link" href="#offers">Discover Offers <ArrowRight size={16}/></a></div></div><div className="hero-visual" data-hero><PhotoFrame photo={photos[0]} priority className="hero-photo"/><p className="image-note">Slatted dining set</p></div></section>
 <section id="furniture" className="section service-section"><div className="shell">
 <div className="section-head" data-reveal><div><Label>Furniture collection</Label><h2>Find your next piece</h2></div><p>Choose a collection to explore its shapes, finishes and details.</p></div>
 <div className="category-strip">{categories.map(category => {const photo=photos.find(p=>p.category===category)!;return <a key={category} href="#gallery" onClick={()=>setFilter(category)}><PhotoFrame photo={photo} sizes="180px"/>{category}</a>})}</div>
-<h2 className="featured-title">Featured furniture</h2><div className="services-grid">{photos.slice(0,6).map(p=><article key={p.id} data-reveal><PhotoFrame photo={p} sizes="(min-width:900px) 380px, (min-width:520px) 45vw, 92vw"/><Label>{p.category}</Label><h3>{p.title}</h3><p>{p.desc}</p><a className="text-link" href={whatsapp("Hello Srishty Interiors, could you share the best price, dimensions and availability for the "+p.title+"?")}>Enquire for Price <ArrowUpRight size={16}/></a></article>)}</div></div></section>
-<section className="philosophy"><div className="shell"><h2>Premium Style. Prices You’ll Love.</h2><p>Tell us your budget and which pieces caught your eye. We’ll help you explore options for your home.</p><a className="offer-link" href={whatsapp("Hello Srishty Interiors, could you share your best offer for my furniture requirements?")}>Get Our Best Offer ↗</a></div></section>
-<section id="interiors" className="shell section"><Label>Interior design</Label><h2>Plan the room around you</h2><p>Share your room measurements, a photograph and the furniture you want to keep. Discuss layout, finishes and a budget with Srishty Interiors.</p><a className="text-link" href={whatsapp("Hello Srishty Interiors, I would like to discuss interior design for my home.")}>Discuss your interiors ↗</a></section>
-<section id="gallery" className="shell section gallery"><div className="section-head" data-reveal><div><Label>Furniture gallery</Label><h2>A closer look</h2></div><p>Browse the photographs by collection. Open a piece to see its details.</p></div><div className="filters" aria-label="Gallery categories">{filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="gallery-grid" data-reveal>{photos.filter(p=>filter==="All"||p.category===filter).map(p=><button className="gallery-item" key={p.id} type="button" onClick={()=>setActive(p)} aria-label={"View "+p.title}><PhotoFrame photo={p} sizes="(min-width: 1264px) 384px, (min-width: 900px) calc(33.33vw - 38px), (min-width: 600px) calc(50vw - 38px), calc(50vw - 24px)"/><span className="gallery-caption"><span>{p.title}<small>{p.category}</small></span><Plus size={18}/></span></button>)}</div></section>
-<dialog ref={dialog} className="lightbox" aria-label="Design image viewer" onClose={()=>setActive(null)} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>{active&&<div className="lightbox-inner"><button type="button" autoFocus aria-label="Close image" className="close-image" onClick={()=>dialog.current?.close()}><X/></button><PhotoFrame photo={active} sizes="90vw"/><p>{active.title} · {active.category}</p><div className="viewer-controls">{[-1,1].map(step=><button key={step} onClick={()=>{const items=photos.filter(p=>filter==="All"||p.category===filter);setActive(items[(items.indexOf(active)+step+items.length)%items.length])}}>{step<0?"Previous":"Next"}</button>)}</div></div>}</dialog>
+<h2 className="featured-title">Featured furniture</h2><div className="services-grid">{photos.slice(0,6).map(p=><article key={p.id} data-reveal><PhotoFrame photo={p} sizes="(min-width:900px) 380px, (min-width:520px) 45vw, 92vw"/><Label>{p.category}</Label><h3>{p.title}</h3><p>{p.desc}</p><a className="text-link" href={productEnquiry(p.title)}>Enquire for Best Price <ArrowUpRight size={16}/></a></article>)}</div></div></section>
+<section id="offers" className="furniture-offers section" aria-labelledby="offers-heading">
+  <div className="shell offers-layout">
+    <PhotoFrame photo={offerPhoto} className="offer-photo" sizes="(min-width: 900px) 50vw, 92vw"/>
+    <div className="offer-copy" data-reveal>
+      <h2 id="offers-heading">{furnitureOffers.heading}</h2>
+      <p>{furnitureOffers.introduction}</p>
+      <div className="actions">
+        <a className="btn offer-button" href={offerEnquiry}>Ask About Offers <ArrowUpRight size={17} aria-hidden="true"/></a>
+        <a className="offer-link" href="#furniture">View Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="interiors" className="shell section"><Label>Interior design</Label><h2>Beautiful Interiors. Thoughtfully Designed.</h2><p>Share your room measurements, a photograph and the furniture you want to keep. Discuss layout, finishes and a budget with Srishty Interiors.</p><a className="text-link" href={whatsapp("Hello Srishty Interiors, I would like to discuss interior design for my home.")}>Discuss your interiors ↗</a></section>
+<section id="gallery" className="shell section gallery"><div className="section-head" data-reveal><div><Label>Furniture gallery</Label><h2>A closer look</h2></div><p>Browse the photographs by collection. Open a piece to see its details.</p></div><div className="filters" aria-label="Gallery categories">{filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="gallery-grid" data-reveal>{galleryPhotos.map(p=><button className="gallery-item" key={p.id} type="button" onClick={()=>setActive(p)} aria-label={"View "+p.title}><PhotoFrame photo={p} sizes="(min-width: 1264px) 384px, (min-width: 900px) calc(33.33vw - 38px), (min-width: 600px) calc(50vw - 38px), calc(50vw - 24px)"/><span className="gallery-caption"><span>{p.title}<small>{p.category}</small></span><Plus size={18}/></span></button>)}</div></section>
+<dialog ref={dialog} className="lightbox" aria-label="Furniture image viewer" onClose={() => setActive(null)}
+  onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+  onKeyDown={event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  }}>
+  {active && <div className="lightbox-inner">
+    <button type="button" autoFocus aria-label="Close image" className="close-image" onClick={() => dialog.current?.close()}><X/></button>
+    <div className="gallery-swipe" onTouchStart={event => {
+      const touch = event.touches[0];
+      swipeStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+    }} onTouchCancel={() => { swipeStart.current = null; }} onTouchEnd={event => {
+      const start = swipeStart.current;
+      swipeStart.current = null;
+      if (!start) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) moveGallery(dx < 0 ? 1 : -1);
+    }}>
+      <PhotoFrame photo={active} sizes="90vw"/>
+    </div>
+    <p aria-live="polite">{active.title} · {active.category}</p>
+    <div className="viewer-controls">
+      <button type="button" onClick={() => moveGallery(-1)}>Previous</button>
+      <a href={productEnquiry(active.title)}>Enquire on WhatsApp</a>
+      <button type="button" onClick={() => moveGallery(1)}>Next</button>
+    </div>
+  </div>}
+</dialog>
 {about}
 {philosophy}
 {process}
-<section id="contact" className="contact section"><div className="shell contact-grid"><div data-reveal><Label>Get in touch</Label><h2>Let’s create something beautiful</h2><p>Tell us what you have in mind. Start a conversation directly on WhatsApp or contact us by phone.</p><div className="contact-links"><a href={"tel:"+business.tel}><Phone size={20}/><span><small>Call us</small>{business.phone}</span><ArrowUpRight size={17}/></a><a href={whatsapp()}><MessageCircle size={20}/><span><small>Chat with us</small>WhatsApp enquiry</span><ArrowUpRight size={17}/></a><a href={business.maps} target="_blank" rel="noreferrer"><MapPin size={20}/><span><small>Find us in Kottapady</small>{business.address}</span><ArrowUpRight size={17}/></a></div></div><form onSubmit={submit} className="enquiry" data-reveal><h3>Tell us about your project</h3><label>Your name<input name="name" autoComplete="name" required maxLength={100} placeholder="Full name"/></label><label>Phone number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={25} placeholder="+91"/></label><label>Interested in<select value={service} onChange={e=>setService(e.target.value)} required><option value="">Select a topic</option>{categories.map(c=><option key={c}>{c}</option>)}<option>Complete interior discussion</option><option>Other enquiry</option></select></label><label>Tell us a little more<textarea name="message" required rows={4} maxLength={1500} placeholder="What are you planning?"/></label>{formError&&<p role="alert" className="error">{formError}</p>}<button className="btn" type="submit">Send via WhatsApp <ArrowUpRight size={18}/></button><small>Your details will be used to compose a message in WhatsApp. Nothing is stored on this website.</small></form></div></section>
+<section id="contact" className="contact section"><div className="shell contact-grid"><div data-reveal><Label>Get in touch</Label><h2>Let’s create something beautiful</h2><p>Tell us what you have in mind. Start a conversation directly on WhatsApp or contact us by phone.</p><div className="contact-links"><a href={"tel:"+business.tel}><Phone size={20}/><span><small>Call Now</small>{business.phone}</span><ArrowUpRight size={17}/></a><a href={offerEnquiry}><MessageCircle size={20}/><span><small>Chat with us</small>WhatsApp enquiry</span><ArrowUpRight size={17}/></a><a href={business.maps} target="_blank" rel="noreferrer"><MapPin size={20}/><span><small>Find us in Kottapady</small>{business.address}</span><ArrowUpRight size={17}/></a></div></div><form onSubmit={submit} className="enquiry" data-reveal><h3>Tell us about your project</h3><label>Your name<input name="name" autoComplete="name" required maxLength={100} placeholder="Full name"/></label><label>Phone number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={25} placeholder="+91"/></label><label>Interested in<select value={service} onChange={e=>setService(e.target.value)} required><option value="">Select a topic</option>{categories.map(c=><option key={c}>{c}</option>)}<option>Complete interior discussion</option><option>Other enquiry</option></select></label><label>Tell us a little more<textarea name="message" required rows={4} maxLength={1500} placeholder="What are you planning?"/></label>{formError&&<p role="alert" className="error">{formError}</p>}<button className="btn" type="submit">Send via WhatsApp <ArrowUpRight size={18}/></button><small>Your details will be used to compose a message in WhatsApp. Nothing is stored on this website.</small></form></div></section>
 <Location/>
 </main>
-{footer}<a className="floating" aria-label="Chat with Srishty Interiors on WhatsApp" href={whatsapp()}><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true"><path d="M20.9 11.6a9 9 0 0 1-13.3 8L3 21l1.4-4.5a9 9 0 1 1 16.5-4.9Z"/><path fill="currentColor" stroke="none" d="M8.1 6.9c-.5 0-1.3.8-1.3 2 0 2.3 3.6 6.5 7.4 7.4 1.4.3 2.7-.5 2.8-1.7.1-.4 0-.5-.3-.7l-2-1c-.3-.1-.5-.1-.7.2l-.8 1c-.2.2-.3.2-.6.1-1.6-.7-3-2-3.8-3.5-.1-.2 0-.4.1-.5l.7-.9c.1-.2.1-.4 0-.6l-.9-2c-.1-.2-.3-.3-.6-.3Z"/></svg></a>
+{footer}<a className="floating" aria-label="Chat with Srishty Interiors on WhatsApp" href={offerEnquiry}><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true"><path d="M20.9 11.6a9 9 0 0 1-13.3 8L3 21l1.4-4.5a9 9 0 1 1 16.5-4.9Z"/><path fill="currentColor" stroke="none" d="M8.1 6.9c-.5 0-1.3.8-1.3 2 0 2.3 3.6 6.5 7.4 7.4 1.4.3 2.7-.5 2.8-1.7.1-.4 0-.5-.3-.7l-2-1c-.3-.1-.5-.1-.7.2l-.8 1c-.2.2-.3.2-.6.1-1.6-.7-3-2-3.8-3.5-.1-.2 0-.4.1-.5l.7-.9c.1-.2.1-.4 0-.6l-.9-2c-.1-.2-.3-.3-.6-.3Z"/></svg></a>
 </div>}
