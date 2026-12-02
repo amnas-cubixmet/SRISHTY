@@ -1,0 +1,2 @@
+# Photography
+All reference imagery is stock inspiration, not completed client work. Run `npm run assets:download` to save optimized local WebP copies, then commit them. Until then, the site uses Next.js image optimization with Pexels URLs. Photo source IDs: 20337842, 8251244, 6284232, 31238725, 8251239, 7512046, 9877334, 18470963. License: https://www.pexels.com/license/ ; sources: https://www.pexels.com/photo/{id}/ .
