@@ -99,3 +99,19 @@ h1 em,h2 em{font-style:normal;font-weight:inherit}
 @keyframes whatsapp-hop{0%,76%,90%,100%{transform:translateY(0)}82%{transform:translateY(-7px)}86%{transform:translateY(0)}88%{transform:translateY(-3px)}}
 .floating:hover,.floating:focus-visible,.floating:active{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.floating{animation:none!important;transform:none!important}}
+
+/* Dedicated location section: compact on mobile, balanced split layout on desktop. */
+.location-section{padding-block:56px;background:var(--ivory)}
+.location-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.location-details{min-width:0}
+.location-description{max-width:36ch;margin-top:14px;color:#51473d}
+.location-address{display:flex;align-items:flex-start;gap:12px;margin-top:25px;color:var(--walnut)}
+.location-address>svg{flex:none;margin-top:4px}
+.location-address h3{font-size:17px;line-height:1.35;margin:0 0 5px}
+.location-address address{font-style:normal;color:var(--charcoal);max-width:34ch;line-height:1.65;overflow-wrap:anywhere}
+.location-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.location-map{min-width:0;overflow:hidden;background:#e9dfd1}
+.location-map iframe{display:block;width:100%;height:clamp(280px,65vw,380px);border:0}
+.location-map-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding:8px 14px;color:var(--walnut);font-size:12px}
+.location-map-caption a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:600}
+@media(min-width:900px){.location-section{padding-block:84px}.location-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,84px)}.location-map iframe{height:390px}}

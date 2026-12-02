@@ -22,3 +22,5 @@ for(const width of [390,1440]){
     await expect(target).toHaveCSS("transform","none");
   });
 }
+
+test("location map and supplied directions link",async({page})=>{await page.route("https://maps.google.com/**",route=>route.fulfill({status:200,contentType:"text/html",body:"<html><body>Map test</body></html>"}));await page.setViewportSize({width:320,height:800});await page.goto("/");const location=page.locator("#location");await expect(location.getByRole("heading",{name:"Find us in Kottapady"})).toBeAttached();await expect(location.locator("iframe")).toHaveAttribute("src",/output=embed/);await expect(location.getByRole("link",{name:"Get directions"})).toHaveAttribute("href","https://maps.app.goo.gl/fRv7JPyFhAcWp5bK9?g_st=ic");await expect(location.getByRole("link",{name:"Open exact location"})).toHaveAttribute("href","https://maps.app.goo.gl/fRv7JPyFhAcWp5bK9?g_st=ic");});
