@@ -3,7 +3,7 @@ import { test, expect, devices } from "@playwright/test";
 test.use({ ...devices["Pixel 7"] });
 test("production install assets, offline launch and network recovery", async ({ page, context, request }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Srishty Interiors | Furniture Shop in Kothamangalam");
+  await expect(page).toHaveTitle("Affordable Furniture in Kothamangalam | Srishty Interiors");
   const url = await page.locator('link[rel="manifest"]').getAttribute("href");
   const manifest = await (await request.get(url!)).json();
   expect(manifest).toMatchObject({ name: "Srishty Interiors", short_name: "Srishty", start_url: "/", display: "standalone" });
@@ -29,7 +29,7 @@ test("production install assets, offline launch and network recovery", async ({ 
   await expect(page.getByRole("heading", { name: "You’re offline" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Call Srishty" })).toHaveAttribute("href", "tel:+918547205939");
   await context.setOffline(false);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Premium Furniture. Affordable Prices.", { timeout: 10000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quality Furniture. Affordable Prices.", { timeout: 10000 });
 });
 
 test.describe("Android enquiry", () => {
