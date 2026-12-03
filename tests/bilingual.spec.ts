@@ -17,7 +17,8 @@ test("language switch and Malayalam product enquiry",async({page})=>{
  await expect(page).toHaveURL(/\/ml$/);
  await expect(page.locator("html")).toHaveAttribute("lang","ml-IN");
  const href=await page.locator(".services-grid article a").first().getAttribute("href");
- expect(decodeURIComponent(href??"")).toContain("സ്ലാറ്റ് ഡിസൈൻ ഡൈനിംഗ് സെറ്റ്");
+ expect(decodeURIComponent(href??"")).toContain("കുഷ്യനുള്ള തടിക്കട്ടിൽ");
+ expect(decodeURIComponent(href??"")).toContain("₹10,999");
  await page.getByRole("link",{name:"EN",exact:true}).click();
  await expect(page.getByRole("heading",{level:1})).toHaveText("Premium Furniture. Affordable Prices.");
 });

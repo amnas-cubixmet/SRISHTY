@@ -16,7 +16,7 @@ export function Philosophy({locale}:{locale:Locale}) {
 export function Process({locale}:{locale:Locale}) {
   const t=(value:string)=>translate(locale,value);
   const questions = [
-    ["How can I check furniture prices?", "Choose Enquire for Best Price under a piece to ask about its price and available offers on WhatsApp."],
+    ["How can I check furniture prices?", "Check the starting prices in the furniture catalogue and use Enquire on WhatsApp to confirm final pricing and availability."],
     ["Which collections can I explore?", "Browse dining furniture, seating, beds, bunk beds and accent tables. Contact us to confirm availability."],
     ["Can I request a custom size?", "Send the dimensions and a reference photograph so the team can confirm what is possible."],
     ["Can I discuss interior design?", "Yes. Share your floor plan or room photographs and your budget to begin."],

@@ -207,3 +207,22 @@ html[lang=ml-IN] .category-strip a,html[lang=ml-IN] .gallery-caption span{overfl
 .starting-price strong{font-size:clamp(20px,3vw,27px);font-variant-numeric:tabular-nums}
 .starting-price span{font-size:.83rem}
 .price-card .text-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
+
+/* Confirmed product catalogue. The original photographs are framed, not stretched. */
+.catalogue-grid article{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.catalogue-grid article .photo{aspect-ratio:4/3;background:var(--ivory)}
+.catalogue-grid article .photo img{object-fit:contain}
+.catalogue-grid .starting-price{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;color:var(--walnut);margin:8px 0 0}
+.catalogue-grid .starting-price strong{font-size:clamp(21px,2.8vw,28px);line-height:1.25;font-variant-numeric:tabular-nums}
+.catalogue-grid .starting-price>span{font-size:13px}
+.catalogue-grid article h3{overflow-wrap:anywhere;margin:0 0 7px}
+.catalogue-grid article .catalogue-enquiry{align-self:flex-start;margin-top:auto;padding-top:8px;gap:6px}
+.catalogue-grid .catalogue-enquiry svg{flex-shrink:0}
+.catalogue-variants{list-style:none;padding:0;margin:8px 0 0}
+.catalogue-variants li+li{border-top:1px solid var(--line)}
+.catalogue-variants li>a{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;align-items:center;gap:6px;padding:6px 0;min-height:44px;color:var(--walnut)}
+.catalogue-variants .variant-name{font-size:13px;overflow-wrap:anywhere}
+.catalogue-variants .starting-price{margin:0;justify-content:flex-end;gap:3px 5px}
+.catalogue-variants .starting-price strong{font-size:16px}
+.catalogue-variants .starting-price>span{font-size:11px}
+@media(max-width:359px){.catalogue-variants li>a{grid-template-columns:minmax(0,1fr) auto 15px}.catalogue-variants .starting-price{flex-direction:column;align-items:flex-end}}

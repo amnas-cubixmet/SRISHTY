@@ -56,11 +56,14 @@ test("offer journey, product messages and confirmed starting prices", async ({ p
   const enquiry = new URL(generalLink!);
   expect(enquiry.origin + enquiry.pathname).toBe("https://wa.me/918547205939");
   expect(enquiry.searchParams.get("text")).toMatch(/available offers.*best prices/);
-  const productLink = await page.getByRole("link", { name: "Enquire for Best Price" }).first().getAttribute("href");
-  expect(new URL(productLink!).searchParams.get("text")).toContain("Slatted dining set");
+  const productLink = await page.locator('[data-product="cushioned-wooden-cot"] .catalogue-enquiry').getAttribute("href");
+  expect(new URL(productLink!).searchParams.get("text")).toContain("Cushioned Wooden Cot starting from ₹10,999");
+  await expect(page.locator("#product-prices article")).toHaveCount(5);
+  await expect(page.locator('[data-product="wooden-cot-collection"] .catalogue-variants li')).toHaveCount(5);
   await page.getByRole("button", { name: "View Slatted dining set" }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("link", { name: "Enquire on WhatsApp" })).toHaveAttribute("href", productLink!);
+  const galleryLink=await dialog.getByRole("link", { name: "Enquire on WhatsApp" }).getAttribute("href");
+  expect(new URL(galleryLink!).searchParams.get("text")).toContain("Slatted dining set");
   await page.keyboard.press("ArrowRight");
   await expect(dialog.locator("[aria-live]")).toContainText("Corner lounge set");
   await page.keyboard.press("Escape");
@@ -77,7 +80,7 @@ test("Malayalam product prices match the English catalogue", async ({page}) => {
   await page.goto("/ml");
   const prices=page.locator("#product-prices .starting-price");
   await expect(prices).toHaveCount(9);
-  await expect(prices.first()).toContainText("വില ആരംഭിക്കുന്നത്");
+  await expect(prices.first()).toContainText("മുതൽ");
   await expect(prices.first()).toContainText("₹10,999");
   await expect(prices.last()).toContainText("₹13,999");
 });

@@ -80,7 +80,7 @@ const ml: Record<string,string> = {
   "Local contact": "അടുത്തുതന്നെ ബന്ധപ്പെടാം",
   "Frequently asked questions": "പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",
   "How can I check furniture prices?": "ഫർണിച്ചറുകളുടെ വില എങ്ങനെ അറിയാം?",
-  "Choose Enquire for Best Price under a piece to ask about its price and available offers on WhatsApp.": "ഇഷ്ടപ്പെട്ട ഫർണിച്ചറിന് താഴെയുള്ള വില അറിയാം എന്ന ബട്ടൺ അമർത്തി WhatsApp വഴി വിലയും നിലവിലുള്ള ഓഫറുകളും അന്വേഷിക്കാം.",
+  "Check the starting prices in the furniture catalogue and use Enquire on WhatsApp to confirm final pricing and availability.": "ഫർണിച്ചർ കളക്ഷനിലെ ആരംഭ വിലകൾ നോക്കാം. അന്തിമ വിലയും ലഭ്യതയും ഉറപ്പാക്കാൻ WhatsApp വഴി അന്വേഷിക്കാം.",
   "Which collections can I explore?": "ഏതൊക്കെ കളക്ഷനുകൾ കാണാം?",
   "Browse dining furniture, seating, beds, bunk beds and accent tables. Contact us to confirm availability.": "ഡൈനിംഗ് സെറ്റുകൾ, സോഫകൾ, കട്ടിലുകൾ, ബങ്ക് ബെഡുകൾ, മേശകൾ എന്നിവ കാണാം. ലഭ്യത ഉറപ്പാക്കാൻ ബന്ധപ്പെടുക.",
   "Can I request a custom size?": "ആവശ്യത്തിനനുസരിച്ചുള്ള അളവിൽ ഫർണിച്ചർ ലഭിക്കുമോ?",
