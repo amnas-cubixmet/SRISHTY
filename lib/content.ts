@@ -1,5 +1,5 @@
 export const business = {name:"Srishty Interiors", phone:"+91 8547205939", tel:"+918547205939", address:"Kottapady P.O., Kothamangalam, Ernakulam District, Kerala, India.", maps:"https://maps.app.goo.gl/fRv7JPyFhAcWp5bK9?g_st=ic"};
-export const nav = [{"label": "Home", "id": "home"}, {"label": "Furniture", "id": "furniture"}, {"label": "Offers", "id": "offers"}, {"label": "Interiors", "id": "interiors"}, {"label": "Gallery", "id": "gallery"}, {"label": "About", "id": "about"}, {"label": "Contact", "id": "contact"}];
+export const nav = [{"label": "Home", "id": "home"}, {"label": "Furniture", "id": "furniture"}, {"label": "Offers", "id": "offers"}, {"label": "Interior Works", "id": "interiors"}, {"label": "Gallery", "id": "gallery"}, {"label": "About", "id": "about"}, {"label": "Contact", "id": "contact"}];
 export const whatsapp = (message = "Hello Srishty Interiors, I would like to know more about your furniture and interior design services.") => "https://wa.me/918547205939?text="+encodeURIComponent(message);
 export const photos = [
   {

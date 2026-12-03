@@ -11,5 +11,5 @@ export const furnitureOffers = {
 export const offerEnquiry = whatsapp(furnitureOffers.message);
 
 export function productEnquiry(productName: string) {
-  return whatsapp(`Hello Srishty Interiors, I am interested in ${productName}. Could you please share the available offers and best price?`);
+  return whatsapp(`Hello Srishty Interiors, I am interested in ${productName}. Could you please share the price, availability, actual product photos and more details?`);
 }

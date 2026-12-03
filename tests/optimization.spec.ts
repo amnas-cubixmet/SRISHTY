@@ -9,14 +9,17 @@ for (const preference of ["reduce", "no-preference"] as const) {
     }));
     await page.goto("/");
     const name = preference === "reduce" ? "reveal-tone" : "reveal-up";
-    await expect(page.locator("h1")).toHaveAttribute("data-observed-animation", name);
+    if (preference === "reduce") await expect(page.locator("h1")).toHaveCSS("animation-name","none");
+    else await expect(page.locator("h1")).toHaveAttribute("data-observed-animation", name);
     const section = page.locator("#furniture .section-head");
     await section.scrollIntoViewIfNeeded();
-    await expect(section).toHaveAttribute("data-observed-animation", name);
+    if (preference === "reduce") await expect(section).toHaveCSS("animation-name","none");
+    else await expect(section).toHaveAttribute("data-observed-animation", name);
     await expect(section).toHaveCSS("opacity", "1");
     if (preference === "reduce") await expect(section).toHaveCSS("transform", "none");
     await page.getByRole("button",{name:"Dining", exact:true}).click();
-    await expect(page.locator(".gallery-item").first()).toHaveAttribute("data-observed-animation",name);
+    if (preference === "reduce") await expect(page.locator(".gallery-item").first()).toHaveCSS("animation-name","none");
+    else await expect(page.locator(".gallery-item").first()).toHaveAttribute("data-observed-animation",name);
     await expect(page.locator(".floating")).toHaveAttribute("href",/^https:\/\/wa\.me\/918547205939\?text=/);
   });
 }

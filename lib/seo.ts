@@ -1,3 +1,3 @@
 export const siteUrl = new URL("/", process.env.NEXT_PUBLIC_SITE_URL || "https://srishty.vercel.app");
-export const title = "Srishty Interiors | Furniture Shop in Kothamangalam";
-export const description = "Explore beds, sofas and dining sets at Srishty Interiors in Kottapady, Kothamangalam, Ernakulam. Ask about furniture offers and interior design on WhatsApp.";
+export const title = "Affordable Furniture in Kothamangalam | Srishty Interiors";
+export const description = "Explore budget-friendly furniture ideas in Kottapady, Kothamangalam, Ernakulam. Ask Srishty Interiors for current furniture prices, availability and interior options on WhatsApp.";
