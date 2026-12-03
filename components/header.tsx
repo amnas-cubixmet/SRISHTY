@@ -1,10 +1,14 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {ArrowRight,ArrowUpRight,Menu,X} from "lucide-react";
-import {nav,whatsapp} from "@/lib/content";
+import {nav} from "@/lib/content";
+import Link from "next/link";
+import {translate,localizedWhatsApp,type Locale} from "@/lib/i18n";
 import {Brand} from "./brand";
 
-export function Header() {
+export function Header({locale}:{locale:Locale}) {
+  const t=(value:string)=>translate(locale,value);
+  useEffect(()=>{document.documentElement.lang=locale+"-IN";document.cookie="srishty_language="+locale+"; path=/; max-age=31536000; SameSite=Lax";},[locale]);
   const header = useRef<HTMLElement>(null);
   const disclosure = useRef<HTMLDetailsElement>(null);
   const [active, setActive] = useState("home");
@@ -46,18 +50,19 @@ export function Header() {
   }, []);
   return <header ref={header} className="header"><div className="shell header-inner">
     <Brand/>
-    <nav aria-label="Main navigation" className="desktop-nav">
-      {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined}>{n.label}</a>)}
+    <div className="language-switch" role="group" aria-label={locale==="ml"?"ഭാഷ":"Language"}><Link href="/" hrefLang="en-IN" lang="en" aria-current={locale==="en"?"page":undefined}>EN</Link><Link href="/ml" hrefLang="ml-IN" lang="ml" aria-current={locale==="ml"?"page":undefined}>മലയാളം</Link></div>
+    <nav aria-label={t("Main navigation")} className="desktop-nav">
+      {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined}>{t(n.label)}</a>)}
     </nav>
-    <a className="header-cta" href={whatsapp()}>WhatsApp <ArrowUpRight size={15}/></a>
+    <a className="header-cta" href={localizedWhatsApp(locale)}>WhatsApp <ArrowUpRight size={15}/></a>
     <details ref={disclosure} className="menu-disclosure">
       <summary role="button" className="menu-toggle" aria-controls="mobile-menu">
-        <span className="menu-open"><Menu aria-hidden="true"/><span className="sr-only">Open menu</span></span>
-        <span className="menu-close"><X aria-hidden="true"/><span className="sr-only">Close menu</span></span>
+        <span className="menu-open"><Menu aria-hidden="true"/><span className="sr-only">{t("Open menu")}</span></span>
+        <span className="menu-close"><X aria-hidden="true"/><span className="sr-only">{t("Close menu")}</span></span>
       </summary>
-      <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav">
-        {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined} onClick={closeMenu}>{n.label}<ArrowUpRight size={18}/></a>)}
-        <a href={whatsapp()} onClick={closeMenu}>WhatsApp <ArrowRight size={18}/></a>
+      <nav id="mobile-menu" aria-label={t("Mobile navigation")} className="mobile-nav">
+        {nav.map(n=><a key={n.id} href={"#"+n.id} aria-current={active===n.id?"location":undefined} onClick={closeMenu}>{t(n.label)}<ArrowUpRight size={18}/></a>)}
+        <a href={localizedWhatsApp(locale)} onClick={closeMenu}>WhatsApp <ArrowRight size={18}/></a>
       </nav>
     </details>
   </div></header>;

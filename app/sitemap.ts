@@ -1,5 +1,3 @@
-import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/seo";
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl.href }];
-}
+import type {MetadataRoute} from "next";
+import {languageUrls} from "@/lib/i18n";
+export default function sitemap():MetadataRoute.Sitemap {return [languageUrls["en-IN"],languageUrls["ml-IN"]].map(url=>({url,alternates:{languages:languageUrls}}));}

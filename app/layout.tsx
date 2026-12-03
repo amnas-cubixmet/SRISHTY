@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import {headers} from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AppLifecycle } from "@/components/app-lifecycle";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: siteUrl.href, type: "website", locale: "en_IN", siteName: "Srishty Interiors", images: [socialImage] },
   twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
-export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en-IN" className={[sans.variable,serif.variable].join(" ")}><body>{children}<AppLifecycle/></body></html>;
+export default async function RootLayout({children}:{children:React.ReactNode}) {
+  const lang=(await headers()).get("x-srishty-language")==="ml"?"ml-IN":"en-IN";
+  return <html lang={lang} suppressHydrationWarning className={[sans.variable,serif.variable].join(" ")}><body>{children}<AppLifecycle/></body></html>;
 }
