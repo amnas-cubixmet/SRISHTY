@@ -45,7 +45,7 @@ test("server-rendered SEO, critical photo and location without JavaScript", asyn
   } finally { await context.close(); }
 });
 
-test("offer journey, product messages and price-free copy", async ({ page }) => {
+test("offer journey, product messages and confirmed starting prices", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("link", { name: "Discover Offers" }).click();
@@ -65,6 +65,19 @@ test("offer journey, product messages and price-free copy", async ({ page }) => 
   await expect(dialog.locator("[aria-live]")).toContainText("Corner lounge set");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  const copy = await page.locator("body").textContent();
-  expect(copy).not.toMatch(/₹|\b(?:INR|Rs\.?)\s*\d|\b\d[\d,.]*\s*%\s*(?:off|discount)|(?:from|starting at)\s+\d[\d,.]*/i);
+  const prices = page.locator("#product-prices .starting-price");
+  await expect(prices).toHaveCount(9);
+  for (const price of ["10,999","16,000","3,700","4,500","5,500","6,500","7,500","24,999","13,999"]) {
+    await expect(page.locator("#product-prices").getByText("₹"+price,{exact:true})).toBeVisible();
+  }
+  await expect(page.locator("#offers")).not.toContainText("₹");
+});
+
+test("Malayalam product prices match the English catalogue", async ({page}) => {
+  await page.goto("/ml");
+  const prices=page.locator("#product-prices .starting-price");
+  await expect(prices).toHaveCount(9);
+  await expect(prices.first()).toContainText("വില ആരംഭിക്കുന്നത്");
+  await expect(prices.first()).toContainText("₹10,999");
+  await expect(prices.last()).toContainText("₹13,999");
 });

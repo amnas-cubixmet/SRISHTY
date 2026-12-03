@@ -12,6 +12,19 @@ import {translate,localizedPhotos,localizedWhatsApp,type Locale} from "@/lib/i18
 
 import { furnitureOffers as originalOffers, offerEnquiry as originalOfferEnquiry, productEnquiry as originalProductEnquiry } from "@/lib/offers";
 
+const startingPrices = [
+  {en:"Cushioned wooden cot",ml:"കുഷ്യനുള്ള തടിക്കട്ടിൽ",price:10999},
+  {en:"4-seater glass-top dining set",ml:"ഗ്ലാസ് ടോപ്പുള്ള 4 സീറ്റർ ഡൈനിംഗ് സെറ്റ്",price:16000},
+  {en:"Hostel cot",ml:"ഹോസ്റ്റൽ കട്ടിൽ",price:3700},
+  {en:"Single cot",ml:"സിംഗിൾ കട്ടിൽ",price:4500},
+  {en:"Double cot",ml:"ഡബിൾ കട്ടിൽ",price:5500},
+  {en:"Family cot",ml:"ഫാമിലി കട്ടിൽ",price:6500},
+  {en:"King size cot",ml:"കിംഗ് സൈസ് കട്ടിൽ",price:7500},
+  {en:"Teak wood sofa 1+1+3 set + tea table",ml:"തേക്കുതടി 1+1+3 സോഫ സെറ്റ് + ടീപോയ്",price:24999},
+  {en:"Wooden cot (decorative panel design)",ml:"അലങ്കാര പാനൽ ഡിസൈനുള്ള തടിക്കട്ടിൽ",price:13999},
+] as const;
+const formatPrice = (price:number) => "₹"+price.toLocaleString("en-IN");
+
 const heroSizes = "(min-width: 1264px) 590px, (min-width: 900px) calc(51.2vw - 57px), (min-width: 600px) calc(100vw - 64px), (max-width: 359px) calc(100vw - 32px), calc(100vw - 40px)";
 const heroSrcSet = Object.entries(hero.variants).map(([width,url]) => url+" "+width+"w").join(", ");
 
@@ -96,7 +109,22 @@ return <div ref={root}>
 <section id="furniture" className="section service-section"><div className="shell">
 <div className="section-head" data-reveal><div><Label>{t("Furniture collection")}</Label><h2>{t("Find your next piece")}</h2></div><p>{t("Choose a collection to explore its shapes, finishes and details.")}</p></div>
 <div className="category-strip">{categories.map(category => {const photo=photos.find(p=>p.category===category)!;return <a key={category} href="#gallery" onClick={()=>setFilter(category)}><PhotoFrame photo={photo} sizes="180px"/>{category}</a>})}</div>
-<h2 className="featured-title">{t("Featured furniture")}</h2><div className="services-grid">{photos.slice(0,6).map(p=><article key={p.id} data-reveal><PhotoFrame photo={p} sizes="(min-width:900px) 380px, (min-width:520px) 45vw, 92vw"/><Label>{p.category}</Label><h3>{p.title}</h3><p>{p.desc}</p><a className="text-link" href={productEnquiry(p.title)}>{t("Enquire for Best Price")} <ArrowUpRight size={16}/></a></article>)}</div></div></section>
+<h2 className="featured-title">{t("Featured furniture")}</h2><div className="services-grid">{photos.slice(0,6).map(p=><article key={p.id} data-reveal><PhotoFrame photo={p} sizes="(min-width:900px) 380px, (min-width:520px) 45vw, 92vw"/><Label>{p.category}</Label><h3>{p.title}</h3><p>{p.desc}</p><a className="text-link" href={productEnquiry(p.title)}>{t("Enquire for Best Price")} <ArrowUpRight size={16}/></a></article>)}</div>
+<section id="product-prices" aria-labelledby="product-prices-heading" className="product-prices">
+  <h2 id="product-prices-heading" className="featured-title">{locale==="ml"?"ഫർണിച്ചറുകളുടെ വില":"Product prices"}</h2>
+  <ul className="price-grid">
+    {startingPrices.map(item=>{
+      const name=item[locale];
+      return <li key={item.en} className="price-card">
+        {item.price===24999 && <PhotoFrame photo={photos.find(p=>p.id==="furniture/cushioned-living-room-set")!} sizes="(min-width: 900px) 380px, 92vw"/>}
+        <h3>{name}</h3>
+        <p className="starting-price"><span>{locale==="ml"?"വില ആരംഭിക്കുന്നത്":"Starting from"}</span> <strong>{formatPrice(item.price)}</strong></p>
+        <a className="text-link" href={productEnquiry(name)}>{t("Enquire on WhatsApp")} <ArrowUpRight size={16}/></a>
+      </li>;
+    })}
+  </ul>
+</section>
+</div></section>
 <section id="offers" className="furniture-offers section" aria-labelledby="offers-heading">
   <div className="shell offers-layout">
     <PhotoFrame photo={offerPhoto} className="offer-photo" sizes="(min-width: 900px) 50vw, 92vw"/>

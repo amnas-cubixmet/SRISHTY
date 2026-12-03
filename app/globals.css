@@ -197,3 +197,13 @@ html[lang=ml-IN] .category-strip a,html[lang=ml-IN] .gallery-caption span{overfl
 @media(min-width:1200px){.header .desktop-nav{gap:clamp(9px,1vw,18px);font-size:12px}.header .header-cta{display:none}.language-switch{margin-inline-start:auto}}
 @media(max-width:359px){.header-inner{gap:6px}.language-switch a{padding-inline:7px;font-size:11px}.header .brand strong{font-size:19px}.header .brand small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.language-switch a,.photo img{transition:none!important}}
+
+/* Published starting prices, scoped to the furniture catalogue. */
+.price-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start}
+.price-card{min-width:0;padding:16px;border:1px solid #c9b9a5;border-radius:8px;overflow-wrap:anywhere}
+.price-card .photo{aspect-ratio:4/3;border-radius:6px;margin-bottom:12px}
+.price-card h3{font-size:clamp(17px,2vw,23px);line-height:1.4}
+.starting-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:8px;color:var(--walnut)}
+.starting-price strong{font-size:clamp(20px,3vw,27px);font-variant-numeric:tabular-nums}
+.starting-price span{font-size:.83rem}
+.price-card .text-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
