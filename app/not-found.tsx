@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="shell seo-page"><p className="eyebrow">Srishty Interiors · 404</p><h1>Page not found / പേജ് ലഭ്യമല്ല</h1><p>Explore the furniture collection or return home.</p><div className="actions"><Link className="btn" href="/">Home</Link><Link className="text-link" href="/furniture">Furniture</Link><Link className="text-link" href="/ml">മലയാളം</Link></div></main>;}

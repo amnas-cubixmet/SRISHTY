@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {headers} from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./seo-pages.css";
 import { AppLifecycle } from "@/components/app-lifecycle";
 import { description, siteUrl, title } from "@/lib/seo";
 
