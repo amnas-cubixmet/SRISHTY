@@ -26,7 +26,7 @@ test("server-rendered SEO, critical photo and location without JavaScript", asyn
   try {
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3000/");
-    const canonical = new URL("/", process.env.NEXT_PUBLIC_SITE_URL || "https://srishty.vercel.app").href;
+    const canonical = "https://www.srishty.shop/";
     expect(new URL((await page.locator('link[rel="canonical"]').getAttribute("href"))!).href).toBe(canonical);
     expect(new URL((await page.locator('meta[property="og:url"]').getAttribute("content"))!).href).toBe(canonical);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content","summary_large_image");
