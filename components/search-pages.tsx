@@ -50,7 +50,7 @@ export function FurnitureSearchPage({locale,slug=[]}:{locale:Locale;slug?:string
     const parents=[furnitureCrumb,...(category?[{name:category.name[locale],path:categoryPath(category.slug)}]:[])];
     const productSchema={"@context":"https://schema.org","@type":"Product","@id":absolute(locale,copy.path)+"#product",name:p.name[locale],description:p.description[locale],image:new URL("/images/furniture/catalogue/"+p.id+".webp",siteUrl).href,category:p.category[locale],url:absolute(locale,copy.path)};
     return <Shell locale={locale} path={copy.path} name={copy.name} parents={parents}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(productSchema)}}/>
+      {!p.variants&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(productSchema)}}/>}
       <div className="seo-product"><div className="photo"><Image src={"/images/furniture/catalogue/"+p.id+".webp"} alt={p.name[locale]} fill sizes="(max-width: 700px) 90vw, 50vw" loading="eager"/></div><div><p>{p.description[locale]}</p>
       {price!==undefined&&<p className="seo-price">{label(locale,"Starting from ","")}{formatPrice(price)}{label(locale,""," മുതൽ")}</p>}
       {p.variants&&<ul>{p.variants.map(v=><li key={v.name.en}>{v.name[locale]} · {label(locale,"Starting from ","")}{formatPrice(v.price)}{label(locale,""," മുതൽ")} — <a className="text-link" href={catalogueEnquiry(locale,v.name[locale],v.price)}>{translate(locale,"Enquire on WhatsApp")}</a></li>)}</ul>}

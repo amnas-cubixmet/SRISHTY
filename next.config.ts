@@ -11,7 +11,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return ["srishty.shop","srishty.vercel.app"].map(host=>({
-      source:"/:path*", has:[{type:"host" as const,value:host.replaceAll(".","\\\\.")}],
+      source:"/:path*", has:[{type:"host" as const,value:host.replaceAll(".","[.]")}],
       destination:"https://www.srishty.shop/:path*", permanent:true,
     }));
   },

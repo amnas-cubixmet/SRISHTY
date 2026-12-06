@@ -28,3 +28,11 @@ test("product page preserves language and starting price",async({page})=>{
   await expect(page.locator("html")).toHaveAttribute("lang","ml-IN");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test("known alternate hosts redirect to the canonical domain",async({request})=>{
+  for(const host of ["srishty.shop","srishty.vercel.app"]){
+    const response=await request.get("/furniture/beds?source=test",{headers:{host},maxRedirects:0});
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe("https://www.srishty.shop/furniture/beds?source=test");
+  }
+});
