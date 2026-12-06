@@ -107,7 +107,7 @@ return <div ref={root}>
   if(firstPrice===undefined) return null;
   const priceLabel=locale==="ml"?"മുതൽ":"Starting from";
   const priceText=(value:number)=><span className="starting-price">{locale==="en"&&<span>{priceLabel}</span>}<strong>{formatPrice(value)}</strong>{locale==="ml"&&<span>{priceLabel}</span>}</span>;
-  return <article key={p.id} data-reveal data-product={p.id}>
+  return <article key={p.id} data-reveal id={p.id} data-product={p.id}>
     <PhotoFrame photo={photo} sizes="(min-width:900px) 410px, (min-width:500px) 45vw, 92vw"/>
     {p.variants ? <ul className="catalogue-variants" aria-label={locale==="ml"?"വലുപ്പമനുസരിച്ചുള്ള വിലകൾ":"Starting prices by size"}>
       {p.variants.map(v=><li key={v.name.en}><a href={catalogueEnquiry(locale,v.name[locale],v.price)} aria-label={v.name[locale]+" · "+(locale==="ml"?formatPrice(v.price)+" മുതൽ":"Starting from "+formatPrice(v.price))+" · "+t("Enquire on WhatsApp")}><span className="variant-name">{v.name[locale]}</span>{priceText(v.price)}<ArrowUpRight size={15} aria-hidden="true"/></a></li>)}

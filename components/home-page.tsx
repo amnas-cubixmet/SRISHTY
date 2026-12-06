@@ -9,10 +9,13 @@ export default function HomePage({locale}:{locale:Locale}) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "WebSite", "@id": new URL("#website", siteUrl).href,
+        name: business.name, url: siteUrl.href, inLanguage: ["en-IN", "ml-IN"],
+        publisher: { "@id": businessId } },
       {
-        "@type": "FurnitureStore", "@id": businessId, name: business.name, url: siteUrl.href,
+        "@type": ["FurnitureStore", "Organization"], "@id": businessId, name: business.name, url: siteUrl.href,
         description:locale==="ml"?malayalamDescription:description, telephone: business.tel, hasMap: business.maps,
-        logo: new URL("/icons/srishty-512.png",siteUrl).href,
+        logo: { "@type": "ImageObject", url: new URL("/icons/srishty-512.png",siteUrl).href, width: 512, height: 512 },
         image: new URL("/interior-design-preview.jpg",siteUrl).href,
         address: { "@type": "PostalAddress", streetAddress: "Kottapady P.O.", addressLocality: "Kothamangalam", addressRegion: "Kerala", addressCountry: "IN" },
       },

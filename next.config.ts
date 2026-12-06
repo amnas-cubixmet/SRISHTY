@@ -9,6 +9,14 @@ const config: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  async redirects() {
+    return ["srishty.shop", "srishty.vercel.app"].map(host => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host.replaceAll(".", "[.]") }],
+      destination: "https://www.srishty.shop/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] },

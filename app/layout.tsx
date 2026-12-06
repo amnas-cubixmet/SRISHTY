@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   applicationName: "Srishty Interiors",
   appleWebApp: { capable: true, title: "Srishty", statusBarStyle: "default" },
-  icons: { icon: "/favicon.ico", apple: [{ url: "/icons/srishty-180.png", sizes: "180x180" }] },
+  icons: { apple: [{ url: "/icons/srishty-180.png", sizes: "180x180" }] },
   openGraph: { title, description, url: siteUrl.href, type: "website", locale: "en_IN", siteName: "Srishty Interiors", images: [socialImage] },
   twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
